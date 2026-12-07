@@ -7,6 +7,11 @@ import { join } from "node:path";
 const LINE =
   "4:56 Friday: the migration ran fine on staging, so production is basically the same database, just with users in it.";
 
+// The gate allows 1 to 140 characters, so refuse to write a line that grew past it.
+if (LINE.length > 140) {
+  throw new Error(`line is ${LINE.length} characters, over the 140 limit`);
+}
+
 // Optional first argument overrides the output directory (used for local
 // verification runs); the grader runs with no arguments, so it writes to /output.
 const outDir = process.argv[2] ?? "/output";
